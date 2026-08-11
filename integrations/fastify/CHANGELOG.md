@@ -1,5 +1,7 @@
 # @scalar/fastify-api-reference
 
+## 1.64.2
+
 ## 1.64.1
 
 ### Patch Changes
