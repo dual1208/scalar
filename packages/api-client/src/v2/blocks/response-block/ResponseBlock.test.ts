@@ -31,8 +31,6 @@ describe('ResponseBlock', () => {
     response: null,
     requestPayload: null,
     layout: defaultLayout,
-    totalPerformedRequests: 0,
-    appVersion: '1.0.0',
     plugins: [],
     eventBus: createWorkspaceEventBus(),
   }
@@ -45,21 +43,6 @@ describe('ResponseBlock', () => {
 
       const emptyComponent = wrapper.findComponent(ResponseEmpty)
       expect(emptyComponent.exists()).toBe(true)
-    })
-
-    it('passes correct props to ResponseEmpty', () => {
-      const wrapper = mount(ResponseBlock, {
-        props: {
-          ...defaultProps,
-          totalPerformedRequests: 5,
-          appVersion: '2.0.0',
-        },
-      })
-
-      const emptyComponent = wrapper.findComponent(ResponseEmpty)
-      expect(emptyComponent.props('totalPerformedRequests')).toBe(5)
-      expect(emptyComponent.props('appVersion')).toBe('2.0.0')
-      expect(emptyComponent.props('layout')).toBe('desktop')
     })
 
     it('emits addRequest when ResponseEmpty emits it', () => {

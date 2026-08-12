@@ -1,4 +1,3 @@
-import defaultFonts from './fonts/fonts.css?inline'
 import alternateTheme from './presets/alternate.css?inline'
 import bluePlanetTheme from './presets/bluePlanet.css?inline'
 import customThemeStarter from './presets/custom-theme-starter.css?inline'
@@ -33,7 +32,6 @@ export {
   saturnTheme,
   solarizedTheme,
   laserwaveTheme,
-  defaultFonts,
 }
 
 /** Theme definition for Scalar platform themes. Matches user provided theme definitions. */
@@ -227,12 +225,6 @@ export const getThemeStyles = (
      */
     variables?: boolean
     /**
-     * Whether or not to include the definitions for the default scalar fonts (e.g. Inter)
-     *
-     * @default true
-     */
-    fonts?: boolean
-    /**
      * Cascade layer to assign the theme styles to
      *
      * @default 'scalar-theme'
@@ -240,13 +232,9 @@ export const getThemeStyles = (
     layer?: string | false
   },
 ) => {
-  const { fonts = true, layer = 'scalar-theme' } = opts ?? {}
+  const { layer = 'scalar-theme' } = opts ?? {}
 
-  // Combined theme, base variables and default fonts if configured
-  const styles = [
-    presets[(themeId as Exclude<ThemeId, 'none'>) || 'default']?.theme ?? defaultTheme,
-    fonts ? defaultFonts : '',
-  ].join('')
+  const styles = presets[(themeId as Exclude<ThemeId, 'none'>) || 'default']?.theme ?? defaultTheme
 
   // Wrap the styles in a layer if configured
   if (layer) {

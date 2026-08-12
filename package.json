@@ -3,6 +3,9 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "bin": {
+    "api2scalar": "./tooling/openapi-static/cli.mjs"
+  },
   "engines": {
     "pnpm": "^10.16.1"
   },
@@ -64,6 +67,7 @@
     "lint:knip": "cross-env NODE_ENV=test knip",
     "lint:fix": "biome lint --write && pnpm eslint \"**/*.vue\" --fix",
     "test": "turbo --filter './packages/**' --filter './integrations/**' --filter './projects/**' --filter './tooling/**' test",
+    "test:api2scalar": "node --test ./tooling/openapi-static/*.test.mjs",
     "types:check": "turbo types:check",
     "types:check:raw": "pnpm run -r --parallel types:check",
     "types:build": "turbo types:build",

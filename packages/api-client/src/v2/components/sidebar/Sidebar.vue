@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ScalarIconButton } from '@scalar/components/icon-button'
-import type { WorkspaceGroup } from '@scalar/components/menu'
 import { ScalarSidebarSearchInput } from '@scalar/components/sidebar'
 import { ScalarIconFileDashed, ScalarIconMagnifyingGlass } from '@scalar/icons'
 import {
@@ -18,17 +17,11 @@ import { Resize } from '@/v2/components/resize'
 import { useSearchIndex } from '@/v2/features/search'
 import type { ClientLayout } from '@/v2/types/layout'
 
-import SidebarMenu from './SidebarMenu.vue'
-
 const { documents, sidebarState, layout } = defineProps<{
   /** All documents to display sidebar items for */
   sidebarState: SidebarState<TraversedEntry>
   /** Layout for the client */
   layout: ClientLayout
-  /** The currently active workspace */
-  activeWorkspace: { id: string }
-  /** The list of all available workspaces */
-  workspaces: WorkspaceGroup[]
   /** The documents belonging to the workspace */
   documents: WorkspaceDocument[]
   /**
@@ -44,14 +37,8 @@ const { documents, sidebarState, layout } = defineProps<{
 const emit = defineEmits<{
   /** Emitted when an item is selected */
   (e: 'selectItem', id: string): void
-  /** Emitted when a workspace is selected by optional ID */
-  (e: 'select:workspace', id?: string): void
-  /** Emitted when the user wants to create a new workspace */
-  (e: 'create:workspace'): void
   /** Emitted when sidebar items are reordered via drag and drop */
   (e: 'reorder', draggingItem: DraggingItem, hoveredItem: HoveredItem): void
-  /** Emitted when the user wants to open the settings */
-  (e: 'navigate:to:settings'): void
 }>()
 
 const slots = defineSlots<{
@@ -63,8 +50,6 @@ const slots = defineSlots<{
   footer?(): unknown
   /** Slot to add additional content to the empty folder */
   empty?(props: { item: TraversedEntry }): unknown
-  /** Slot for customizing the actions section of the sidebar menu. */
-  sidebarMenuActions?(): unknown
   /** Slot to add additional content to the icon */
   icon?(props: { item: TraversedEntry; open: boolean }): unknown
 }>()
@@ -131,22 +116,6 @@ const handleSelectItem = (id: string) => {
               v-if="layout !== 'web'"
               class="flex items-center justify-between"
               :class="{ 'max-md:pl-10': layout === 'desktop' }">
-              <!-- Desktop gets the workspace menu here  -->
-              <SidebarMenu
-                v-if="layout !== 'modal'"
-                :activeWorkspace="activeWorkspace"
-                :workspaces="workspaces"
-                @create:workspace="emit('create:workspace')"
-                @navigate:to:settings="emit('navigate:to:settings')"
-                @select:workspace="(id) => emit('select:workspace', id)">
-                <template #sidebarMenuActions>
-                  <slot name="sidebarMenuActions" />
-                </template>
-              </SidebarMenu>
-
-              <!-- Placeholder for the sidebar toggle in modal layout -->
-              <div v-else-if="layout === 'modal'"></div>
-
               <!-- Toggle search, always visible on web -->
               <ScalarIconButton
                 class="hover:bg-b-2 active:text-c-1 size-8 rounded p-2"

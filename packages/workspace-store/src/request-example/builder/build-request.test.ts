@@ -339,7 +339,7 @@ describe('buildRequest', () => {
   it('uses X-Scalar-Cookie when the proxy is used', () => {
     const { requestPayload, isUsingProxy } = unwrap(
       createFactory({
-        proxyUrl: 'https://proxy.scalar.com',
+        proxyUrl: 'https://proxy.example.com',
         baseUrl: 'https://api.example.com',
         path: { raw: '/', variables: {} },
         cookies: [{ name: 'c', value: '1', domain: 'api.example.com' }],
@@ -373,7 +373,7 @@ describe('buildRequest', () => {
 
     const { requestPayload, isUsingProxy } = unwrap(
       createFactory({
-        proxyUrl: 'https://proxy.scalar.com',
+        proxyUrl: 'https://proxy.example.com',
         baseUrl: 'https://api.example.com',
         path: { raw: '/', variables: {} },
         headers,
@@ -394,7 +394,7 @@ describe('buildRequest', () => {
 
     const { requestPayload, isUsingProxy } = unwrap(
       createFactory({
-        proxyUrl: 'https://proxy.scalar.com',
+        proxyUrl: 'https://proxy.example.com',
         baseUrl: 'https://api.example.com',
         path: { raw: '/', variables: {} },
         headers,
@@ -472,7 +472,7 @@ describe('buildRequest', () => {
 
     const { requestPayload, isUsingProxy } = unwrap(
       createFactory({
-        proxyUrl: 'https://proxy.scalar.com',
+        proxyUrl: 'https://proxy.example.com',
         baseUrl: 'https://api.example.com',
         path: { raw: '/', variables: {} },
         headers,
@@ -537,7 +537,7 @@ describe('buildRequest', () => {
   it('rewrites the request URL through the proxy when shouldUseProxy is true', () => {
     const { requestPayload, isUsingProxy } = unwrap(
       createFactory({
-        proxyUrl: 'https://proxy.scalar.com',
+        proxyUrl: 'https://proxy.example.com',
         baseUrl: 'https://api.example.com',
         path: { raw: '/r', variables: {} },
       }),
@@ -547,7 +547,7 @@ describe('buildRequest', () => {
 
     expect(isUsingProxy).toBe(true)
     const parsed = new URL(url)
-    expect(`${parsed.origin}${parsed.pathname}`).toMatch(/^https:\/\/proxy\.scalar\.com\/?$/)
+    expect(`${parsed.origin}${parsed.pathname}`).toMatch(/^https:\/\/proxy\.example\.com\/?$/)
     expect(parsed.searchParams.get('scalar_url')).toContain('https://api.example.com')
   })
 

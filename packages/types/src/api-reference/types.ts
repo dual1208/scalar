@@ -227,13 +227,6 @@ export type ApiReferencePlugin = () => {
   apiClientPlugins?: any[]
 }
 
-export type ExternalUrls = {
-  dashboardUrl: string
-  registryUrl: string
-  proxyUrl: string
-  apiBaseUrl: string
-}
-
 export type BaseConfiguration = {
   /** The title of the OpenAPI document. */
   title?: string
@@ -243,8 +236,6 @@ export type BaseConfiguration = {
   authentication?: any
   /** Base URL for the API server */
   baseServerURL?: string
-  /** Whether to hide the client button */
-  hideClientButton: boolean
   /** URL to a request proxy for the API client */
   proxyUrl?: string
   /** Default OAuth 2.0 redirect URI used to prefill auth flows in the API client. */
@@ -281,10 +272,6 @@ export type BaseConfiguration = {
   servers?: any[]
   /** Whether to show the sidebar */
   showSidebar: boolean
-  /** Whether and when to show the developer tools. */
-  showDeveloperTools: 'localhost' | 'always' | 'never'
-  /** @deprecated Use showDeveloperTools instead */
-  showToolbar: 'localhost' | 'always' | 'never'
   /** Whether to use the operation summary or the operation path for the sidebar and search */
   operationTitleSource: 'summary' | 'path'
   /** A string to use one of the color presets */
@@ -332,10 +319,6 @@ export type BaseConfiguration = {
   onRequestSent?: (input: string) => void
   /** Whether to persist auth to local storage */
   persistAuth: boolean
-  /** Enables / disables telemetry */
-  telemetry: boolean
-  /** External service URLs used by Scalar packages */
-  externalUrls: ExternalUrls
 }
 
 /** User-facing label for the components.schemas section in the sidebar, content, and search. */
@@ -491,88 +474,6 @@ export type ApiReferenceTranslations = {
     copyEndpointUrl: string
     showMore: string
   }
-  agent: {
-    askAi: string
-    askAiAgent: string
-    close: string
-  }
-  mcp: {
-    generate: string
-    connect: string
-  }
-  developerTools: {
-    title: string
-    configure: string
-    share: string
-    deploy: string
-    scalarConfiguration: string
-    theme: string
-    layout: string
-    layoutOptions: string
-    intro: string
-    disableToolbarBefore: string
-    disableToolbarAfter: string
-    localhostOnly: string
-    layoutModern: string
-    layoutClassic: string
-    showSidebar: string
-    defaultOpenFirstTag: string
-    defaultOpenAllTags: string
-    expandAll: string
-    expandAllResponses: string
-    hideClientButton: string
-    hideDarkModeToggle: string
-    hideModels: string
-    hideSearch: string
-    showOperationId: string
-    hideTestRequestButton: string
-    scalarDocs: string
-    deployDescription: string
-    shareTitle: string
-    shareDescription: string
-    uploadDocument: string
-    temporaryLinkExpiration: string
-    deployOnScalar: string
-    deployFree: string
-    additionalFeaturesMightRequire: string
-    generate: string
-    passwordProtection: string
-    customDomains: string
-    freeFormContent: string
-    cdnInfrastructure: string
-    pullFromGitHub: string
-    markdownMdx: string
-    spectralLinting: string
-    jsonSchemaHosting: string
-    askAi: string
-    mcpServers: string
-    unableToExportDocument: string
-    unknownError: string
-  }
-  gettingStarted: {
-    swaggerEditor: string
-    description: string
-    showExample: string
-    uploadFile: string
-    integrations: string
-    theming: string
-    features: string
-    customize: string
-    customizeDescription: string
-    testing: string
-    testingDescription: string
-    search: string
-    searchDescription: string
-    hosting: string
-    hostingDescription: string
-    openApiSwagger: string
-    openApiSwaggerDescription: string
-    codeSamples: string
-    codeSamplesDescription: string
-  }
-  footer: {
-    poweredByScalar: string
-  }
   authentication: {
     title: string
     accepts: string
@@ -713,15 +614,6 @@ type ExtendedConfiguration = {
   pathRouting?: {
     basePath: string
   }
-  /** MCP (Model Context Protocol) configuration. When provided, enables MCP integration with the given name and url. */
-  mcp?: {
-    /** Display name for the MCP server */
-    name?: string
-    /** URL of the MCP server */
-    url?: string
-    /** When true, disables the MCP integration */
-    disabled?: boolean
-  }
   /** Customize the heading portion of the hash */
   generateHeadingSlug?: (input: { slug?: string }) => string
   /** Customize the model portion of the hash */
@@ -741,8 +633,6 @@ type ExtendedConfiguration = {
   setPageTitle?: (input: { title: string; document: { title: string; slug: string } }) => string
   /** To handle redirects, pass a function that receives the current path/hash and passes that to history.replaceState */
   redirect?: (input: string) => string | null | undefined
-  /** Whether to include default fonts */
-  withDefaultFonts: boolean
   /** Whether to expand the first tag in the sidebar when no specific URL target is present */
   defaultOpenFirstTag: boolean
   /** Whether to expand all tags by default. Warning: this can cause performance issues on big documents */
@@ -778,18 +668,11 @@ export type SourceConfiguration = {
     url?: string
     content?: string | null | Record<string, any> | (() => string | any)
   }
-  /** Agent Scalar configuration */
-  agent?: {
-    key?: string
-    disabled?: boolean
-    /** When true, hide the control to add more APIs in the agent chat. Only preloaded/registry documents are shown; the public API list is not offered. */
-    hideAddApi?: boolean
-  }
 }
 
 export type ApiReferenceConfigurationRaw = Omit<
   BaseConfiguration & ExtendedConfiguration,
-  'proxy' | 'spec' | 'authentication' | 'showToolbar'
+  'proxy' | 'spec' | 'authentication'
 > & {
   authentication?: AuthenticationConfiguration
 }

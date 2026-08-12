@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ScalarButton } from '@scalar/components/button'
 import { ScalarIcon } from '@scalar/components/icon'
-import { ScalarToggleInput } from '@scalar/components/toggle'
 import {
   presets,
   themeLabels,
@@ -21,32 +20,22 @@ import { getThemeColors } from './helpers/get-theme-colors'
 type ColorMode = 'system' | 'light' | 'dark'
 
 const {
-  activeProxyUrl,
   customThemes = [],
   activeThemeSlug,
   colorMode,
-  telemetry,
 } = defineProps<{
-  /** Currently active proxy URL, when set to null means no proxy */
-  activeProxyUrl?: string | null
   /** Custom themes available to the team */
   customThemes?: Theme[]
   /** Currently active theme ID */
   activeThemeSlug?: string
   /** Currently active color mode */
   colorMode: ColorMode
-  /** Whether telemetry is enabled */
-  telemetry?: boolean
 }>()
 
 const emit = defineEmits<{
-  (e: 'update:proxyUrl', value: string | null): void
   (e: 'update:themeSlug', value: string | undefined): void
   (e: 'update:colorMode', value: ColorMode): void
-  (e: 'update:telemetry', value: boolean): void
 }>()
-
-const DEFAULT_PROXY_URL = 'https://proxy.scalar.com'
 
 const THEME_IDS: Exclude<ThemeId, IntegrationThemeId>[] = [
   'none',
@@ -127,63 +116,6 @@ const checkmarkClasses = (isActive: boolean) =>
 </script>
 <template>
   <div class="flex flex-col gap-10">
-    <!-- Proxy -->
-    <Section>
-      <template #title>CORS Proxy</template>
-      <template #description>
-        Browsers block cross-origin requests for security. We provide a public
-        proxy to
-        <a
-          class="hover:text-c-1 underline underline-offset-2"
-          href="https://en.wikipedia.org/wiki/Cross-origin_resource_sharing"
-          target="_blank">
-          bypass CORS issues
-        </a>
-        . Check the
-        <a
-          class="hover:text-c-1 underline underline-offset-2"
-          href="https://github.com/scalar/scalar/tree/main/projects/proxy-scalar-com"
-          target="_blank">
-          source code on GitHub
-        </a>
-        .
-      </template>
-
-      <div class="flex flex-col gap-2">
-        <ScalarButton
-          :class="
-            cx(
-              buttonStyles({
-                active: activeProxyUrl === DEFAULT_PROXY_URL,
-              }),
-            )
-          "
-          @click="emit('update:proxyUrl', DEFAULT_PROXY_URL)">
-          <div :class="checkmarkClasses(activeProxyUrl === DEFAULT_PROXY_URL)">
-            <ScalarIcon
-              v-if="activeProxyUrl === DEFAULT_PROXY_URL"
-              icon="Checkmark"
-              size="xs"
-              thickness="3.5" />
-          </div>
-          Use proxy.scalar.com (default)
-        </ScalarButton>
-
-        <ScalarButton
-          :class="cx(buttonStyles({ active: !activeProxyUrl }))"
-          @click="emit('update:proxyUrl', null)">
-          <div :class="checkmarkClasses(!activeProxyUrl)">
-            <ScalarIcon
-              v-if="!activeProxyUrl"
-              icon="Checkmark"
-              size="xs"
-              thickness="3.5" />
-          </div>
-          Skip the proxy
-        </ScalarButton>
-      </div>
-    </Section>
-
     <!-- Themes -->
     <Section>
       <template #title>Themes</template>
@@ -304,22 +236,6 @@ const checkmarkClasses = (isActive: boolean) =>
       <Appearance
         :colorMode="colorMode"
         @update:colorMode="(value) => emit('update:colorMode', value)" />
-    </Section>
-
-    <!-- Telemetry -->
-    <Section>
-      <template #title>Telemetry</template>
-      <template #description>
-        Help us improve Scalar by sending usage data.
-      </template>
-
-      <ScalarToggleInput
-        :modelValue="telemetry"
-        @update:modelValue="
-          (value) => emit('update:telemetry', value ?? false)
-        ">
-        Enable telemetry
-      </ScalarToggleInput>
     </Section>
   </div>
 </template>

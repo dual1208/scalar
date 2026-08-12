@@ -6,7 +6,6 @@ import { describe, expect, it, vi } from 'vitest'
 import { AddressBar } from '@/v2/blocks/scalar-address-bar-block'
 
 import Header, { type HeaderProps } from './Header.vue'
-import OpenApiClientButton from './OpenApiClientButton.vue'
 
 describe('Header', () => {
   const eventBus = createWorkspaceEventBus()
@@ -19,9 +18,6 @@ describe('Header', () => {
     layout: 'web' as const,
     isSidebarOpen: true,
     showSidebar: true,
-    hideClientButton: false,
-    integration: null as string | null,
-    documentUrl: undefined as string | undefined,
     source: 'api-reference' as const,
     server: null,
     servers: [] as any[],
@@ -50,34 +46,6 @@ describe('Header', () => {
 
     const emitted = wrapper.emitted().execute
     expect(emitted?.length).toBe(1)
-  })
-
-  it('passes current path and method to OpenApiClientButton in modal layout', () => {
-    const modalWithUrl = render({
-      layout: 'modal',
-      documentUrl: 'https://example.com/openapi.json',
-      path: '/users/{id}',
-      method: 'post',
-    })
-    const button = modalWithUrl.getComponent(OpenApiClientButton)
-
-    expect(button.props('operationPath')).toBe('/users/{id}')
-    expect(button.props('operationMethod')).toBe('post')
-  })
-
-  it('renders OpenApiClientButton only in modal layout with documentUrl when not hidden', () => {
-    const modalWithUrl = render({ layout: 'modal', documentUrl: 'https://example.com/openapi.json' })
-    expect(modalWithUrl.findComponent(OpenApiClientButton).exists()).toBe(true)
-
-    const webLayout = render({ layout: 'web', documentUrl: 'https://example.com/openapi.json' })
-    expect(webLayout.findComponent(OpenApiClientButton).exists()).toBe(false)
-
-    const hiddenButton = render({
-      layout: 'modal',
-      documentUrl: 'https://example.com/openapi.json',
-      hideClientButton: true,
-    })
-    expect(hiddenButton.findComponent(OpenApiClientButton).exists()).toBe(false)
   })
 
   it('emits ui:close:client-modal on the event bus when close buttons are clicked in modal', async () => {

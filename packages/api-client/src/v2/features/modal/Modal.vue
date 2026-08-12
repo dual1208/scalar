@@ -166,14 +166,12 @@ defineExpose({
       <Sidebar
         v-show="isSidebarOpen"
         v-model:sidebarWidth="sidebarWidth"
-        :activeWorkspace="activeWorkspace"
         class="h-full max-md:absolute! max-md:z-5 max-md:w-full!"
         :documents="[document.value]"
         :eventBus
         :isDroppable="() => false"
         layout="modal"
         :sidebarState="sidebarState.state"
-        :workspaces="[]"
         @selectItem="sidebarState.handleSelectItem"
         @update:sidebarWidth="handleSidebarWidthUpdate" />
       <Operation

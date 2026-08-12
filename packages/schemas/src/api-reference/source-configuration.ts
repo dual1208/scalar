@@ -41,17 +41,4 @@ export const sourceConfigurationSchema = object({
       typeComment: '@deprecated Use `url` and `content` on the top level instead.',
     },
   ),
-  agent: optional(
-    object({
-      key: optional(string()),
-      disabled: optional(boolean()),
-      hideAddApi: optional(boolean(), {
-        typeComment:
-          'When true, hide the control to add more APIs in the agent chat. Only preloaded/registry documents are shown; the public API list is not offered.',
-      }),
-    }),
-    {
-      typeComment: 'Agent Scalar configuration',
-    },
-  ),
 })

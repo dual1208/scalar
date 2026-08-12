@@ -49,11 +49,6 @@
       "require": "./dist/css/*.css",
       "default": "./dist/css/*.css"
     },
-    "./plugins/posthog": {
-      "import": "./dist/plugins/posthog/index.js",
-      "types": "./dist/plugins/posthog/index.d.ts",
-      "default": "./dist/plugins/posthog/index.js"
-    },
     "./components/Server": {
       "import": "./dist/components/Server/index.js",
       "types": "./dist/components/Server/index.d.ts",
@@ -343,7 +338,6 @@
     "@vue/test-utils": "catalog:*",
     "fake-indexeddb": "catalog:*",
     "jsdom": "catalog:*",
-    "posthog-js": "catalog:*",
     "tailwindcss": "catalog:*",
     "vite": "catalog:*",
     "vite-svg-loader": "catalog:*",

@@ -9,8 +9,6 @@ const aliases = {
   '@electron': resolve('entrypoints/electron'),
   '@web': resolve('entrypoints/web/src'),
   '@': resolve('src'),
-  // Ensure tests can resolve posthog-js from @scalar/api-client plugin imports.
-  'posthog-js': resolve('node_modules/posthog-js'),
 }
 
 const externalizeElectronPlugin = (): Plugin => ({
@@ -72,12 +70,6 @@ export default defineConfig(async ({ command, mode }) => {
                 replacement: `${import.meta.dirname}/node_modules/monaco-editor/esm/vs/editor/editor.api`,
               },
             ],
-            server: {
-              deps: {
-                // Force vite-node to transform @scalar/api-client so the posthog alias applies.
-                inline: ['@scalar/api-client', 'posthog-js'],
-              },
-            },
           },
         },
         electronProject,

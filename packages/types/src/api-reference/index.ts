@@ -23,7 +23,6 @@ export type {
   ApiReferenceTranslations,
   AuthenticationConfiguration,
   BaseConfiguration,
-  ExternalUrls,
   LifecycleHooks,
   ModelsSectionLabel,
   SecurityScheme,

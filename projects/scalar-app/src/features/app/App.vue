@@ -122,19 +122,10 @@ if (typeof window !== 'undefined') {
 const pluginUnsubscribes: (() => void)[] = []
 
 for (const plugin of plugins) {
-  plugin.lifecycle?.onInit?.({ config: { telemetry: app.telemetry.value } })
+  plugin.lifecycle?.onInit?.()
 
   pluginUnsubscribes.push(subscribePluginEvents(app.eventBus, plugin))
 }
-
-/** Notify plugins when telemetry config changes */
-watch(app.telemetry, () => {
-  for (const plugin of plugins) {
-    plugin.lifecycle?.onConfigChange?.({
-      config: { telemetry: app.telemetry.value },
-    })
-  }
-})
 
 const { tokenData } = useAuth()
 
@@ -276,10 +267,6 @@ const routerViewProps = computed<RouteProps>(() => {
     isDarkMode: app.isDarkMode.value,
     currentTheme: themeStyles.value.themeStyles,
     customThemes: customThemes.value,
-    telemetry: app.telemetry.value,
-    onUpdateTelemetry: (value: boolean) => {
-      app.telemetry.value = value
-    },
     options: app.options,
   }
 })

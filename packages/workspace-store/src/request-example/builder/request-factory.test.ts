@@ -35,7 +35,7 @@ const createBaseArgs = (overrides: Partial<FactoryArgs> = {}): FactoryArgs => ({
   exampleName: 'default',
   environment: emptyEnvironment,
   globalCookies: [],
-  proxyUrl: 'https://proxy.scalar.com',
+  proxyUrl: 'https://proxy.example.com',
   server: null,
   defaultHeaders: {},
   isElectron: false,
@@ -80,7 +80,7 @@ describe('requestFactory', () => {
     expect(request.cookies).toEqual([])
     expect(request.query.toString()).toBe('')
     expect(request.path.variables).toEqual({})
-    expect(request.proxyUrl).toBe('https://proxy.scalar.com')
+    expect(request.proxyUrl).toBe('https://proxy.example.com')
     expect(request.options?.isElectron).toBe(false)
     expect(request.allowedReservedQueryParameters?.size).toBe(0)
   })

@@ -3,27 +3,13 @@ import '@/style.css'
 import { appState } from '@electron/renderer/src/app-state'
 import { commandPaletteState } from '@electron/renderer/src/features/command-palette'
 import { router } from '@electron/renderer/src/router'
-import { load, trackEvent } from 'fathom-client'
 import { createApp } from 'vue'
 
 import App, { type AppProps } from '@/App.vue'
 import { readFiles } from '@/loaders/read-files'
 
-// Anonymous tracking
 if (window.electron) {
-  /**
-   * Fathom Analytics offers simple & privacy-first tracking
-   * @see https://usefathom.com/
-   */
-  load('EUNBEXQC', {
-    auto: false,
-  })
-
-  // Determine the operating system
-
   const os = window.os
-  trackEvent(`launch: ${os}`)
-
   const el = document.getElementById('scalar-client')
 
   if (!el) {

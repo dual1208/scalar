@@ -30,10 +30,7 @@ export default defineConfig({
     dedupe: ['vue'],
   },
   optimizeDeps: {
-    // posthog-js ships a pre-bundled dist/module.js — excluding it prevents Vite from
-    // crawling its transitive @opentelemetry/otlp-exporter-base dep, which imports the
-    // Node.js 'stream' and 'zlib' built-ins and triggers a browser-externalization warning.
-    exclude: ['@scalar/*', 'posthog-js'],
+    exclude: ['@scalar/*'],
   },
   server: {
     port: 5065,

@@ -48,7 +48,7 @@ Scalar is an open-source API platform for teams who want beautiful developer int
         // The URL of the OpenAPI/Swagger document
         url: 'https://registry.scalar.com/@scalar/apis/galaxy?format=json',
         // Avoid CORS issues
-        proxyUrl: 'https://proxy.scalar.com',
+        proxyUrl: 'https://proxy.example.com',
       })
     </script>
   </body>

@@ -209,14 +209,6 @@ Scalar engages certain third-party service providers ("subprocessors") to suppor
 
 We encourage users to review Our [Trust Center](https://trust.scalar.com/) periodically to stay informed of any updates. In situations where We are required to provide notice under applicable law or a specific contractual obligation, We will notify users of such changes directly. By continuing to use Our Services, You acknowledge and accept any changes made to Our subprocessor list. If You have questions or concerns about Our subprocessors, please contact Us at [privacyinfo@scalar.com](mailto:privacyinfo@scalar.com).
 
-### Analytics
-
-We may use third-party Service providers to monitor and analyze the use of Our Service.
-
-*   **Fathom Analytics**
-    Their Privacy Policy can be viewed at [https://usefathom.com/privacy](https://usefathom.com/privacy)
-    
-
 ### Email Marketing
 
 We may use Your Personal Data to contact You with newsletters, marketing or promotional materials and other information that may be of interest to You. You may opt-out of receiving any, or all, of these communications from Us by following the unsubscribe link or instructions provided in any email We send or by contacting Us.

@@ -47,6 +47,15 @@ describe('local-storage', () => {
       expect(safeLocalStorage().removeItem('test')).toBeNull()
     })
 
+    it('returns null for all methods when localStorage is unavailable', () => {
+      // @ts-expect-error - Testing a browser-like environment without storage.
+      global.localStorage = undefined
+
+      expect(safeLocalStorage().getItem('test')).toBeNull()
+      expect(safeLocalStorage().setItem('test', 'value')).toBeNull()
+      expect(safeLocalStorage().removeItem('test')).toBeNull()
+    })
+
     it('uses actual localStorage when window is defined', () => {
       const mockLocalStorage = {
         getItem: vi.fn(),

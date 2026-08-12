@@ -19,8 +19,6 @@ export default {
 export type OperationBlockProps = {
   /** Event bus */
   eventBus: WorkspaceEventBus
-  /** Application version */
-  appVersion: string
   /** Openapi document */
   document: OpenApiDocument
   /** Openapi document slug */
@@ -47,12 +45,6 @@ export type OperationBlockProps = {
   servers: ServerObject[]
   /** Meta information for the server */
   serverMeta: ServerMeta
-  /** Hides the client button on the header */
-  hideClientButton?: boolean
-  /** Client integration  */
-  integration?: string | null
-  /** Openapi document url for `modal` mode to open the client app */
-  documentUrl?: string
   /** Client source */
   source?: 'gitbook' | 'api-reference'
   /** Operation object */
@@ -162,7 +154,6 @@ const {
   documentSlug,
   workspaceCookies = [],
   documentCookies = [],
-  hideClientButton,
   httpClients = AVAILABLE_CLIENTS,
   history = [],
   layout,
@@ -583,14 +574,11 @@ onBeforeUnmount(() => {
       <Header
         :activeEnvironment
         :documentSlug
-        :documentUrl
         :environment
         :environments
         :eventBus
         :exampleKey
-        :hideClientButton
         :history="operationHistory"
-        :integration
         :layout
         :method
         :path
@@ -632,13 +620,11 @@ onBeforeUnmount(() => {
 
         <!-- Response Section -->
         <ResponseBlock
-          :appVersion
           :eventBus
           :layout
           :plugins
           :requestPayload
-          :response
-          :totalPerformedRequests="operationHistory.length" />
+          :response />
       </ViewLayoutContent>
     </ViewLayout>
   </div>

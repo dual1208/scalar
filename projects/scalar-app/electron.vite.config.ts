@@ -60,9 +60,6 @@ export default defineConfig({
       alias: {
         '@': resolve('src'),
         '@electron': resolve('entrypoints/electron'),
-        // PostHog plugin is imported from @scalar/api-client but not declared there as a runtime dep.
-        // Alias it to scalar-app's dependency so pnpm + rolldown can resolve it during bundling.
-        'posthog-js': resolve('node_modules/posthog-js'),
       },
       dedupe: ['vue', 'monaco-editor', 'monaco-yaml'],
     },

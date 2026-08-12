@@ -73,7 +73,7 @@ vi.mock('@/v2/blocks/request-block', () => ({
 vi.mock('@/v2/blocks/response-block', () => ({
   ResponseBlock: {
     name: 'ResponseBlock',
-    props: ['appVersion', 'eventBus', 'layout', 'plugins', 'requestPayload', 'response', 'totalPerformedRequests'],
+    props: ['eventBus', 'layout', 'plugins', 'requestPayload', 'response'],
     template: '<div data-test="response-block"></div>',
   },
 }))
@@ -182,7 +182,6 @@ const getEventBusHandler = (mockBus: WorkspaceEventBus, event: string): (() => v
  */
 const createDefaultProps = (): OperationBlockProps => ({
   eventBus: createMockEventBus(),
-  appVersion: '1.0.0',
   proxyUrl: '',
   workspaceCookies: [],
   documentCookies: [],

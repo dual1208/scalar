@@ -2,19 +2,6 @@ import z from 'zod'
 
 import { apiClientPluginSchema } from './api-client-plugin'
 
-const externalUrlsSchema = z.object({
-  dashboardUrl: z.string().prefault('https://dashboard.scalar.com'),
-  registryUrl: z.string().prefault('https://registry.scalar.com'),
-  proxyUrl: z.string().prefault('https://proxy.scalar.com'),
-  apiBaseUrl: z.string().prefault('https://api.scalar.com'),
-})
-
-/** External service URLs used by Scalar packages */
-export type ExternalUrls = z.output<typeof externalUrlsSchema>
-
-export const OLD_PROXY_URL = 'https://api.scalar.com/request-proxy'
-export const NEW_PROXY_URL = 'https://proxy.scalar.com'
-
 /** Shared configuration for the API Reference and API Client */
 export const baseConfigurationSchema = z.object({
   /**
@@ -37,11 +24,6 @@ export const baseConfigurationSchema = z.object({
   authentication: z.any().optional(), // Temp until we bring in the new auth
   /** Base URL for the API server */
   baseServerURL: z.string().optional(),
-  /**
-   * Whether to hide the client button
-   * @default false
-   */
-  hideClientButton: z.boolean().optional().default(false).catch(false),
   /** URL to a request proxy for the API client */
   proxyUrl: z.string().optional(),
   /**
@@ -89,18 +71,6 @@ export const baseConfigurationSchema = z.object({
    * @default true
    */
   showSidebar: z.boolean().optional().default(true).catch(true),
-  /**
-   * Whether and when to show the developer tools.
-   *
-   * @default 'localhost' to only show the toolbar on localhost or similar hosts
-   */
-  showDeveloperTools: z.enum(['always', 'localhost', 'never']).optional().default('localhost').catch('localhost'),
-  /**
-   * Sets the visibility of the developer tools
-   * @default 'localhost' to only show the toolbar on localhost or similar hosts
-   * @deprecated Use showDeveloperTools instead
-   */
-  showToolbar: z.enum(['always', 'localhost', 'never']).optional().default('localhost').catch('localhost'),
   /**
    * Whether to use the operation summary or the operation path for the sidebar and search
    * @default 'summary'
@@ -166,10 +136,6 @@ export const baseConfigurationSchema = z.object({
   persistAuth: z.boolean().optional().default(false).catch(false),
   /** Plugins for the API client */
   plugins: z.array(apiClientPluginSchema).optional(),
-  /** Enables / disables telemetry */
-  telemetry: z.boolean().optional().default(true),
-  /** A bunch of external URLs to Scalar's services. */
-  externalUrls: externalUrlsSchema.prefault({}),
 })
 
 /** Shared configuration for the API Reference and API Client */

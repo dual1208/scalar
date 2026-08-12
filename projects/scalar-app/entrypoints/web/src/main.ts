@@ -2,25 +2,10 @@ import '@/style.css'
 
 import { appState } from '@web/app-state'
 import { router } from '@web/router'
-import { initializeWebsiteTrackers } from '@web/tracking'
-import { load, trackEvent } from 'fathom-client'
 import { createApp } from 'vue'
 
 import App, { type AppProps } from '@/App.vue'
 import { useCommandPaletteState } from '@/features/command-palette/hooks/use-command-palette-state'
-
-/**
- * Fathom Analytics offers simple & privacy-first tracking
- * @see https://usefathom.com/
- */
-load('RSYAEMNM', {
-  spa: 'auto',
-})
-
-// Determine the operating system
-
-trackEvent('launch: web-app')
-initializeWebsiteTrackers()
 
 const el = document.getElementById('scalar-client')
 

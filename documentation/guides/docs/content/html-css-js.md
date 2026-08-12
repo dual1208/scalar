@@ -446,19 +446,6 @@ The `links` array allows you to add link elements to the `<head>`, commonly used
 
 ## Common Use Cases
 
-### Analytics Integration
-
-Add analytics scripts like Fathom, Google Analytics, or other tracking tools:
-
-```json
-"scripts": [
-  {
-    "path": "documentation/assets/analytics.js",
-    "tagPosition": "bodyClose"
-  }
-]
-```
-
 ### Custom Branding and Styling
 
 Override default styles to match your brand:

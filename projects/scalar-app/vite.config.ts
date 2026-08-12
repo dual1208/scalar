@@ -23,8 +23,6 @@ export default defineConfig({
     alias: {
       '@': resolve('src'),
       '@web': resolve('entrypoints/web/src'),
-      // Temporary until @scalar/api-client declares posthog-js as a runtime dependency.
-      'posthog-js': resolve('node_modules/posthog-js'),
     },
     dedupe: ['vue', 'monaco-editor', 'monaco-yaml'],
   },
@@ -40,6 +38,7 @@ export default defineConfig({
     devLocalhostCspPlugin(),
   ],
   build: {
+    emptyOutDir: true,
     outDir: resolve('dist/web'),
     rolldownOptions: {
       input: {

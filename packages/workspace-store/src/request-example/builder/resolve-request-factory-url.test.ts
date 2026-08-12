@@ -29,7 +29,7 @@ const createRequestFactory = (overrides: Partial<RequestFactory> = {}): RequestF
     variables: {},
   },
   method: 'GET',
-  proxyUrl: 'https://proxy.scalar.com',
+  proxyUrl: 'https://proxy.example.com',
   query: new URLSearchParams(),
   headers: new Headers(),
   body: null,

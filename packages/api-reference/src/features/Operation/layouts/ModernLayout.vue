@@ -17,7 +17,6 @@ import { Badge } from '@/components/Badge'
 import { LinkList } from '@/components/LinkList'
 import OperationPath from '@/components/OperationPath.vue'
 import { Section, SectionContent, SectionHeaderTag } from '@/components/Section'
-import AskAgentButton from '@/features/ask-agent-button/AskAgentButton.vue'
 import { ExampleResponses } from '@/features/example-responses'
 import { ExternalDocs } from '@/features/external-docs'
 import { useLocalization } from '@/features/localization'
@@ -260,7 +259,6 @@ provide(REQUEST_BODY_COMPOSITION_INDEX_SYMBOL, requestBodyCompositionSelection)
                 v-if="!isWebhook"
                 #footer="{ exampleName }">
                 <div class="flex">
-                  <AskAgentButton />
                   <TestRequestButton
                     v-if="!options.hideTestRequestButton"
                     :id

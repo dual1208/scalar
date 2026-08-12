@@ -50,12 +50,10 @@ describe('api-reference-configuration', () => {
           basePath: '/api',
         },
         baseServerURL: 'https://api.example.com',
-        withDefaultFonts: true,
         defaultOpenAllTags: false,
         tagsSorter: 'alpha',
         operationsSorter: 'method',
         _integration: 'nextjs',
-        hideClientButton: false,
       }
 
       expect(() => coerce(apiReferenceConfigurationSchema, completeConfig)).not.toThrow()
@@ -232,17 +230,6 @@ describe('api-reference-configuration', () => {
       expect(migratedConfig.proxy).toBeUndefined()
     })
 
-    it('migrates the old proxy URL to the new one', () => {
-      const config = {
-        proxyUrl: 'https://api.scalar.com/request-proxy',
-      }
-
-      const migratedConfig = apiReferenceConfigurationWithSourceSchema(config)
-      expect(migratedConfig.proxyUrl).toBe('https://proxy.scalar.com')
-
-      expect(migratedConfig.proxy).toBeUndefined()
-    })
-
     it('migrates fetch to customFetch', () => {
       const fetchFn = (() => Promise.resolve(new Response())) as typeof fetch
 
@@ -295,78 +282,6 @@ describe('api-reference-configuration', () => {
 
       expect(migratedConfig.spec).toBeUndefined()
       expect(migratedConfig.content).toBe('{"openapi": "3.1.0"}')
-    })
-
-    it('migrates showToolbar to showDeveloperTools', () => {
-      const config = {
-        showToolbar: 'always',
-      }
-
-      const migratedConfig = apiReferenceConfigurationWithSourceSchema(config)
-
-      expect(migratedConfig.showDeveloperTools).toBe('always')
-      expect(migratedConfig.showToolbar).toBeUndefined()
-    })
-  })
-
-  describe('externalUrls', () => {
-    const expectedDefaults = {
-      dashboardUrl: 'https://dashboard.scalar.com',
-      registryUrl: 'https://registry.scalar.com',
-      proxyUrl: 'https://proxy.scalar.com',
-      apiBaseUrl: 'https://api.scalar.com',
-    }
-
-    it('provides all default URLs when config is empty', () => {
-      const result = coerce(apiReferenceConfigurationSchema, {})
-      expect(result.externalUrls).toEqual(expectedDefaults)
-    })
-
-    it('provides all default URLs when externalUrls is undefined', () => {
-      const result = coerce(apiReferenceConfigurationSchema, { externalUrls: undefined })
-      expect(result.externalUrls).toEqual(expectedDefaults)
-    })
-
-    it('fills missing URLs with defaults when partially overridden', () => {
-      const result = coerce(apiReferenceConfigurationSchema, {
-        externalUrls: { apiBaseUrl: 'https://custom-api.example.com' },
-      })
-
-      expect(result.externalUrls).toEqual({
-        ...expectedDefaults,
-        apiBaseUrl: 'https://custom-api.example.com',
-      })
-    })
-
-    it('uses all custom URLs when fully overridden', () => {
-      const custom = {
-        dashboardUrl: 'https://dash.example.com',
-        registryUrl: 'https://reg.example.com',
-        proxyUrl: 'https://proxy.example.com',
-        apiBaseUrl: 'https://api.example.com',
-      }
-
-      const result = coerce(apiReferenceConfigurationSchema, { externalUrls: custom })
-      expect(result.externalUrls).toEqual(custom)
-    })
-
-    it('provides defaults through the full configuration with source schema', () => {
-      const result = apiReferenceConfigurationWithSourceSchema({})
-      expect(result.externalUrls).toEqual(expectedDefaults)
-    })
-
-    it('guarantees all fields are present in the output type', () => {
-      const result = coerce(apiReferenceConfigurationSchema, {})
-
-      const dashboardUrl: string = result.externalUrls.dashboardUrl
-      const registryUrl: string = result.externalUrls.registryUrl
-      const proxyUrl: string = result.externalUrls.proxyUrl
-      const apiBaseUrl: string = result.externalUrls.apiBaseUrl
-
-      expect(dashboardUrl).toBe(expectedDefaults.dashboardUrl)
-      expect(registryUrl).toBe(expectedDefaults.registryUrl)
-      expect(proxyUrl).toBe(expectedDefaults.proxyUrl)
-      expect(apiBaseUrl).toBe(expectedDefaults.apiBaseUrl)
     })
   })
 

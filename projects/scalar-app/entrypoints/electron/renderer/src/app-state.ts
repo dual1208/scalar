@@ -8,7 +8,6 @@ import { readFiles } from '@/loaders/read-files'
 export const appState = await createAppState({
   router,
   fileLoader: readFiles(),
-  telemetryDefault: true,
   layout: 'desktop',
   options: {
     customFetch,

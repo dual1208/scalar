@@ -30,7 +30,6 @@
       "@scalar/themes": null,
       "@scalar/types": null,
       "@scalar/use-toasts": null,
-      "fathom-client": null,
       "just-diff": null
     },
     "devDependencies": {

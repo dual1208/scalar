@@ -187,23 +187,6 @@ export const apiReferenceConfigurationSchema = intersection([
         typeComment: 'Route using paths instead of hashes, your server MUST support this. @experimental',
       },
     ),
-    mcp: optional(
-      object({
-        name: optional(string(), {
-          typeComment: 'Display name for the MCP server',
-        }),
-        url: optional(string(), {
-          typeComment: 'URL of the MCP server',
-        }),
-        disabled: optional(boolean(), {
-          typeComment: 'When true, disables the MCP integration',
-        }),
-      }),
-      {
-        typeComment:
-          'MCP (Model Context Protocol) configuration. When provided, enables MCP integration with the given name and url.',
-      },
-    ),
     generateHeadingSlug: optional(fn<(input: { slug?: string }) => string>(), {
       typeComment: 'Customize the heading portion of the hash',
     }),
@@ -228,10 +211,6 @@ export const apiReferenceConfigurationSchema = intersection([
     redirect: optional(fn<(input: string) => string | null | undefined>(), {
       typeComment:
         'To handle redirects, pass a function that receives the current path/hash and passes that to history.replaceState',
-    }),
-    withDefaultFonts: boolean({
-      default: true,
-      typeComment: 'Whether to include default fonts',
     }),
     defaultOpenFirstTag: boolean({
       default: true,
@@ -271,9 +250,6 @@ export const apiReferenceConfigurationSchema = intersection([
     }),
   }),
 ])
-
-const OLD_PROXY_URL = 'https://api.scalar.com/request-proxy'
-const NEW_PROXY_URL = 'https://proxy.scalar.com'
 
 export const apiReferenceConfigurationWithSourceSchema = (rawInput: unknown) => {
   const input = coerce(apiReferenceConfigurationSchema, rawInput)
@@ -322,25 +298,6 @@ export const apiReferenceConfigurationWithSourceSchema = (rawInput: unknown) => 
     }
 
     delete input.fetch
-  }
-
-  if (input.proxyUrl === OLD_PROXY_URL) {
-    console.warn(`[DEPRECATED] Warning: configuration.proxyUrl points to our old proxy (${OLD_PROXY_URL}).`)
-    console.warn(`[DEPRECATED] We are overwriting the value and use the new proxy URL (${NEW_PROXY_URL}) instead.`)
-    console.warn(
-      `[DEPRECATED] Action Required: You should manually update your configuration to use the new URL (${NEW_PROXY_URL}). Read more: https://github.com/scalar/scalar`,
-    )
-
-    input.proxyUrl = NEW_PROXY_URL
-  }
-
-  if (input.showToolbar && input.showToolbar !== 'localhost') {
-    console.warn(`[DEPRECATED] You're using the deprecated 'showToolbar' attribute. Use 'showDeveloperTools' instead.`)
-
-    input.showDeveloperTools = input.showToolbar
-
-    // @ts-expect-error - We're deleting the deprecated attribute
-    delete input.showToolbar
   }
 
   input.modelsSectionLabel ??= DEFAULT_MODELS_SECTION_LABEL

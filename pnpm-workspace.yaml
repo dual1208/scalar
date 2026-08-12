@@ -106,7 +106,6 @@ catalogs:
     vue: ^3.5.40
     yaml: ^2.9.0
     zod: ^4.3.5
-    posthog-js: 1.407.5
     ws: 8.21.0
 ignoredBuiltDependencies:
   - '@firebase/util'

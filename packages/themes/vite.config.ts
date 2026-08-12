@@ -19,7 +19,6 @@ export default defineConfig({
         index: resolve(import.meta.dirname, 'src/index.ts'),
         tailwind: resolve(import.meta.dirname, 'src/tailwind.css'),
         style: resolve(import.meta.dirname, 'src/style.css'),
-        'fonts/fonts': resolve(import.meta.dirname, 'src/fonts/fonts.css'),
       },
     },
     rolldownOptions: {

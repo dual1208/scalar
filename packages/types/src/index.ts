@@ -13,7 +13,6 @@ export type {
   AuthenticationConfiguration,
   BaseConfiguration,
   CreateApiReference,
-  ExternalUrls,
   HtmlRenderingConfiguration,
   LifecycleHooks,
   SecurityScheme,

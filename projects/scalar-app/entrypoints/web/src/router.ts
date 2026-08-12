@@ -1,7 +1,6 @@
 import { safeRun } from '@scalar/helpers/types/safe-run'
 import { useToasts } from '@scalar/use-toasts'
 import { coerce, string } from '@scalar/validation'
-import { trackPageview } from 'fathom-client'
 
 import { createAppRouter } from '@/features/app'
 import { DEFAULT_TEAM_WORKSPACE_SLUG } from '@/features/app/app-state'
@@ -57,14 +56,6 @@ router.beforeEach(async (to) => {
     // Login failed — strip the exchange token and continue to the original route
     const { exchangeToken: _, ...query } = to.query
     return { ...to, query }
-  }
-
-  /** Hook into the router to track pageviews */
-  if (typeof to.name === 'string') {
-    trackPageview({
-      // We don't need to know the path, the name of the route is enough.
-      url: `https://scalar-web-app/${to.name}`,
-    })
   }
 
   return undefined

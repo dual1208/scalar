@@ -10,13 +10,7 @@ import type { CaptureOAuth2Callback } from '@/v2/blocks/scalar-auth-selector-blo
 export type ApiClientOptions = Partial<
   Pick<
     ApiReferenceConfigurationRaw,
-    | 'authentication'
-    | 'baseServerURL'
-    | 'hideClientButton'
-    | 'hiddenClients'
-    | 'oauth2RedirectUri'
-    | 'proxyUrl'
-    | 'servers'
+    'authentication' | 'baseServerURL' | 'hiddenClients' | 'oauth2RedirectUri' | 'proxyUrl' | 'servers'
   >
 > & {
   /**

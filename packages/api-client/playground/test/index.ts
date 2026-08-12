@@ -36,7 +36,7 @@ const { request: requestBuilder } = requestFactory({
   method: 'get',
   operation: context.data.operation,
   path: '/planets',
-  proxyUrl: 'https://proxy.scalar.com',
+  proxyUrl: 'https://proxy.example.com',
   server: context.data.servers.selected,
   selectedSecuritySchemes: [],
 })

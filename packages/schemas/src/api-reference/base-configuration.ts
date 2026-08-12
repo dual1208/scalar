@@ -1,17 +1,5 @@
 import { any, array, boolean, fn, literal, nullable, object, optional, string, union } from '@scalar/validation'
 
-const externalUrlsSchema = object(
-  {
-    dashboardUrl: string({ default: 'https://dashboard.scalar.com' }),
-    registryUrl: string({ default: 'https://registry.scalar.com' }),
-    proxyUrl: string({ default: 'https://proxy.scalar.com' }),
-    apiBaseUrl: string({ default: 'https://api.scalar.com' }),
-  },
-  {
-    typeComment: 'External service URLs used by Scalar packages',
-  },
-)
-
 export const baseConfigurationSchema = object({
   title: optional(string(), {
     typeComment: 'The title of the OpenAPI document.',
@@ -25,10 +13,6 @@ export const baseConfigurationSchema = object({
   }),
   baseServerURL: optional(string(), {
     typeComment: 'Base URL for the API server',
-  }),
-  hideClientButton: boolean({
-    default: false,
-    typeComment: 'Whether to hide the client button',
   }),
   proxyUrl: optional(string(), {
     typeComment: 'URL to a request proxy for the API client',
@@ -75,12 +59,6 @@ export const baseConfigurationSchema = object({
   showSidebar: boolean({
     default: true,
     typeComment: 'Whether to show the sidebar',
-  }),
-  showDeveloperTools: union([literal('localhost'), literal('always'), literal('never')], {
-    typeComment: 'Whether and when to show the developer tools.',
-  }),
-  showToolbar: union([literal('localhost'), literal('always'), literal('never')], {
-    typeComment: '@deprecated Use showDeveloperTools instead',
   }),
   operationTitleSource: union([literal('summary'), literal('path')], {
     typeComment: 'Whether to use the operation summary or the operation path for the sidebar and search',
@@ -143,9 +121,4 @@ export const baseConfigurationSchema = object({
     default: false,
     typeComment: 'Whether to persist auth to local storage',
   }),
-  telemetry: boolean({
-    default: true,
-    typeComment: 'Enables / disables telemetry',
-  }),
-  externalUrls: externalUrlsSchema,
 })

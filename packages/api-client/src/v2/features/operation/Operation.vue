@@ -166,19 +166,16 @@ const httpClients = computed(() =>
       :activeEnvironment="
         workspaceStore.workspace['x-scalar-active-environment']
       "
-      :appVersion="APP_VERSION"
       :authMeta
       :defaultHeaders
       :document
       :documentCookies
       :documentSecurity="document?.security ?? []"
       :documentSlug
-      :documentUrl="document?.['x-scalar-original-source-url']"
       :environment
       :environments
       :eventBus
       :exampleKey="exampleName"
-      :hideClientButton="toValue(options)?.hideClientButton ?? false"
       :history="workspaceStore.history.getHistory(documentSlug, path, method)"
       :httpClients
       :layout

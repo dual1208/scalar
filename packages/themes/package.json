@@ -34,8 +34,7 @@
       "default": "./dist/index.js"
     },
     "./tailwind.css": "./dist/tailwind.css",
-    "./style.css": "./dist/style.css",
-    "./fonts.css": "./dist/fonts/fonts.css"
+    "./style.css": "./dist/style.css"
   },
   "files": [
     "dist",

@@ -1,0 +1,33 @@
+openapi: 3.1.0
+info:
+  title: Pet Shelf API
+  version: 1.0.0
+  description: A small fixture that proves local external references become one static page.
+servers:
+  - url: https://api.example.test
+tags:
+  - name: Pets
+paths:
+  /pets/{petId}:
+    get:
+      tags:
+        - Pets
+      summary: Fetch one pet
+      description: Returns the pet identified by `petId`.
+      operationId: getPet
+      parameters:
+        - name: petId
+          in: path
+          required: true
+          description: Stable pet identifier.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Pet found.
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/Pet.yaml
+        "404":
+          description: Pet not found.

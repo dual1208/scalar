@@ -469,9 +469,6 @@ scalar.baseServerUrl=https://api.example.com
 # Persist authentication in local storage (default: false)
 scalar.persistAuth=true
 
-# Enable telemetry (default: true)
-scalar.telemetry=false
-
 # Order required properties first (default: true)
 scalar.orderRequiredPropertiesFirst=true
 
@@ -615,4 +612,3 @@ You can then serve the rendered HTML through any HTTP framework or servlet conta
 For all available configuration properties and their default values, check out the [`ScalarProperties`](https://github.com/scalar/scalar/blob/main/integrations/java/scalar-core/src/main/java/com/scalar/maven/core/ScalarProperties.java) class.
 
 The Scalar Java integration requires Java 17 or higher and is compatible with Spring Boot 3.x.
-

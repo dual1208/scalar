@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { getActiveProxyUrl } from '@scalar/workspace-store/request-example'
 import type { ColorMode } from '@scalar/workspace-store/schemas/workspace'
 import { computed } from 'vue'
 
@@ -16,9 +15,6 @@ const {
   document,
   workspaceStore,
   collectionType,
-  layout,
-  telemetry,
-  onUpdateTelemetry,
   registry,
 } = defineProps<CollectionProps>()
 
@@ -40,10 +36,6 @@ const handleUpdateDocumentUrl = (documentUrl: string) => {
 const handleUpdateThemeSlug = (themeSlug?: string) => {
   eventBus.emit('workspace:update:theme', themeSlug)
 }
-const handleUpdateActiveProxy = (proxy: string | null) => {
-  eventBus.emit('workspace:update:active-proxy', proxy)
-}
-
 const handleUpdateColorMode = (colorMode: ColorMode) => {
   eventBus.emit('workspace:update:color-mode', colorMode)
 }
@@ -84,8 +76,8 @@ const activeRegistryMeta = computed(() => {
 
 /**
  * Local cleanup helper used by both registry-delete flows. We emit
- * through the workspace event bus so plugins (telemetry, persistence,
- * ...) get a chance to react, mirroring how the local "Delete
+ * through the workspace event bus so plugins and persistence adapters
+ * get a chance to react, mirroring how the local "Delete
  * Collection" affordance works.
  */
 const deleteLocalDocument = (name: string): void => {
@@ -221,18 +213,9 @@ const handleDeleteRegistryDocument = async ({
     @update:watchMode="handleUpdateWatchMode" />
   <CollectionSettings
     v-else
-    :activeProxyUrl="
-      getActiveProxyUrl(
-        workspaceStore.workspace['x-scalar-active-proxy'],
-        layout === 'web' ? 'web' : 'other',
-      )
-    "
     :activeThemeSlug="workspaceStore.workspace['x-scalar-theme'] ?? 'none'"
     :colorMode="workspaceStore.workspace['x-scalar-color-mode'] ?? 'system'"
     :customThemes="customThemes"
-    :telemetry="telemetry"
     @update:colorMode="handleUpdateColorMode"
-    @update:proxyUrl="handleUpdateActiveProxy"
-    @update:telemetry="(value) => onUpdateTelemetry?.(value)"
     @update:themeSlug="handleUpdateThemeSlug" />
 </template>

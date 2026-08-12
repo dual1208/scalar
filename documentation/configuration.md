@@ -951,24 +951,6 @@ Whether to persist authentication credentials in local storage. This allows the 
 > [!WARNING]
 > Persisting authentication information in the browser's local storage may present security risks in certain environments. Use this feature with caution based on your security requirements.
 
-#### telemetry
-
-**Type:** `boolean`
-
-Whether to enable telemetry when an analytics plugin is loaded.
-
-By default, the open-source version of Scalar does not track anything at all. There is an optional analytics plugin that we load on our own platform to get a tiny bit of insight into how people use Scalar. If you self-host Scalar or use it as a library, no tracking happens unless you explicitly load that plugin.
-
-If the analytics plugin is loaded and you still want to disable tracking, set `telemetry: false`. This will opt out of all event capturing.
-
-**Default:** `true`
-
-```javascript
-{
-  telemetry: false
-}
-```
-
 #### plugins
 
 **Type:** `ApiReferencePlugin[]`

@@ -7,10 +7,6 @@
     "**/*.css",
     // Referenced in scalar.config.json
     "documentation/assets/landing.js",
-    "documentation/assets/fathom.js",
-    "documentation/assets/posthog.js",
-    "documentation/assets/apollo.js",
-    "documentation/assets/vector.js",
     "documentation/assets/brand.js",
     "documentation/assets/enterprise-contact-form.js",
     "documentation/assets/company.js"
@@ -91,7 +87,6 @@
         "src/v2/features/modal/index.ts",
         "src/v2/features/operation/index.ts",
         "src/v2/features/search/index.ts",
-        "src/plugins/posthog/index.ts",
         "playground/modal/main.ts",
         "playground/test/index.ts"
       ]
@@ -121,7 +116,6 @@
         "src/blocks/index.ts",
         "src/hooks/index.ts",
         "src/plugins/index.ts",
-        "src/plugins/posthog/index.ts",
         "src/features/index.ts",
         "src/helpers/index.ts",
         "src/esm.ts",
@@ -433,10 +427,6 @@
       "ignoreDependencies": ["@scalar/api-reference"]
     },
     "projects/scalar-app": {
-      "ignoreDependencies": [
-        // Used as a Vite/Vitest alias target, not imported directly
-        "posthog-js"
-      ],
       "typescript": {
         "config": ["tsconfig.web.json", "tsconfig.node.json"]
       },

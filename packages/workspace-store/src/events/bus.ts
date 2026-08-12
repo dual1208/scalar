@@ -35,12 +35,7 @@ export type AnyEvent = {
  * to satisfy types.
  *
  * @example
- * bus.onAny(({ event, payload }) => {
- *   if (event === 'log:user-login') {
- *     // payload is { uid: string; email?: string; teamUid: string }
- *     posthog.identify(payload.uid)
- *   }
- * })
+ * bus.onAny(({ event }) => console.debug(event))
  */
 export type AnyEventListener = (event: AnyEvent) => void
 
@@ -124,12 +119,7 @@ export type WorkspaceEventBus = {
    * @returns Unsubscribe function to remove the listener
    *
    * @example
-   * const off = bus.onAny((event, payload) => {
-   *   if (event === 'log:user-login') {
-   *     // payload is narrowed to the login payload type
-   *     posthog.identify(payload.uid)
-   *   }
-   * })
+   * const off = bus.onAny((event) => console.debug(event))
    *
    * // Clean up
    * off()

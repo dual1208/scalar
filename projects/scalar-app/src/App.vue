@@ -14,7 +14,6 @@ export type AppProps = {
 </script>
 
 <script setup lang="ts">
-import { PostHogClientPlugin } from '@scalar/api-client/plugins/posthog'
 import { ScalarHeaderButton } from '@scalar/components/header'
 import { ScalarMenuTeamProfile } from '@scalar/components/menu'
 import { safeRun } from '@scalar/helpers/types/safe-run'
@@ -194,14 +193,7 @@ const navigateToDocument = ({
   })
 }
 
-const plugins = [
-  requestScriptsPlugin(),
-  PostHogClientPlugin({
-    apiKey: 'phc_3elIjSOvGOo5aEwg6krzIY9IcQiRubsBtglOXsQ4Uu4',
-    apiHost: 'https://magic.scalar.com',
-    uiHost: 'https://us.posthog.com',
-  }),
-]
+const plugins = [requestScriptsPlugin()]
 
 //--------------------------------------------------
 // Registry

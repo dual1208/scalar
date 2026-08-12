@@ -21,23 +21,18 @@ import { textMediaTypes } from '@/v2/blocks/response-block/helpers/media-types'
 import { parseSetCookie } from '@/v2/blocks/response-block/helpers/parse-set-cookie'
 import type { ClientLayout } from '@/v2/types/layout'
 
-const { layout, totalPerformedRequests, response, requestPayload } =
-  defineProps<{
-    /** Preprocessed response */
-    response: ResponseInstance | null
-    /** Original request as a [url, RequestInit] tuple */
-    requestPayload: RequestPayload | null
-    /** Client layout */
-    layout: ClientLayout
-    /** Total number of performed requests */
-    totalPerformedRequests: number
-    /** Application version */
-    appVersion: string
-    /** Registered app plugins */
-    plugins: ClientPlugin[]
-    /** Workspace event bus */
-    eventBus: WorkspaceEventBus
-  }>()
+const { layout, response, requestPayload } = defineProps<{
+  /** Preprocessed response */
+  response: ResponseInstance | null
+  /** Original request as a [url, RequestInit] tuple */
+  requestPayload: RequestPayload | null
+  /** Client layout */
+  layout: ClientLayout
+  /** Registered app plugins */
+  plugins: ClientPlugin[]
+  /** Workspace event bus */
+  eventBus: WorkspaceEventBus
+}>()
 
 // Headers
 const responseHeaders = computed(() => {
@@ -163,9 +158,7 @@ defineExpose({
       :role="activeFilter === 'All' && response ? 'tabpanel' : 'none'">
       <template v-if="!response">
         <ResponseEmpty
-          :appVersion="appVersion"
           :layout="layout"
-          :totalPerformedRequests="totalPerformedRequests"
           @addRequest="
             eventBus.emit('ui:open:command-palette', {
               action: 'create-request',

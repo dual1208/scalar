@@ -10,7 +10,7 @@ describe('getCookieRequestUrl', () => {
   })
 
   it('unwraps the target URL from a proxied request', () => {
-    const proxied = 'https://proxy.scalar.com/?scalar_url=https%3A%2F%2Fexample.com%2Fapi%2Fthings'
+    const proxied = 'https://proxy.example.com/?scalar_url=https%3A%2F%2Fexample.com%2Fapi%2Fthings'
     expect(getCookieRequestUrl(proxied)).toBe('https://example.com/api/things')
   })
 
@@ -19,7 +19,7 @@ describe('getCookieRequestUrl', () => {
   })
 
   it('falls back to the proxied URL when scalar_url is empty', () => {
-    const proxied = 'https://proxy.scalar.com/?scalar_url='
+    const proxied = 'https://proxy.example.com/?scalar_url='
     expect(getCookieRequestUrl(proxied)).toBe(proxied)
   })
 })

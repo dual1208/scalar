@@ -13,16 +13,10 @@ export type HeaderProps = {
   method: HttpMethod
   /** Client layout */
   layout: ClientLayout
-  /** Hides the client button on the header */
-  hideClientButton?: boolean
-  /** Client integration  */
-  integration?: string | null
   /** Openapi document slug */
   documentSlug: string
   /** Currently selected example key for the current operation */
   exampleKey: string
-  /** Openapi document url for `modal` mode to open the client app */
-  documentUrl?: string
   /** Client source */
   source?: 'gitbook' | 'api-reference'
   /** Currently selected server */
@@ -60,14 +54,7 @@ import { AddressBar, type History } from '@/v2/blocks/scalar-address-bar-block'
 import EnvironmentSelector from '@/v2/blocks/scalar-address-bar-block/components/EnvironmentSelector.vue'
 import type { ClientLayout } from '@/v2/types/layout'
 
-import OpenApiClientButton from './OpenApiClientButton.vue'
-
-const {
-  hideClientButton = false,
-  eventBus,
-  exampleKey,
-  documentSlug,
-} = defineProps<HeaderProps>()
+const { eventBus, exampleKey, documentSlug } = defineProps<HeaderProps>()
 
 const emit = defineEmits<{
   /** Execute the current operation example */
@@ -140,21 +127,6 @@ const handleAddEnvironment = () => {
         size="sm"
         weight="bold"
         @click="emit('navigate:settings')" />
-      <!--
-          Open API Client Button
-
-          Only shown in `modal` layout
-      -->
-      <OpenApiClientButton
-        v-if="layout === 'modal' && documentUrl && !hideClientButton"
-        buttonSource="modal"
-        class="!w-fit lg:-mr-1"
-        :integration="integration ?? null"
-        :operationMethod="method"
-        :operationPath="path"
-        :source="source ?? 'api-reference'"
-        :url="documentUrl" />
-
       <!--
           Close Button
 

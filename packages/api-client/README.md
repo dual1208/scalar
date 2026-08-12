@@ -104,7 +104,7 @@ const modal = createApiClientModal({
   el: document.getElementById('app'),
   workspaceStore,
   options: {
-    proxyUrl: 'https://proxy.scalar.com',
+    proxyUrl: 'https://proxy.example.com',
   },
 })
 

@@ -69,10 +69,6 @@ export type RouteProps = {
    * Omit to opt out of registry features entirely.
    */
   registry?: RegistryAdapter
-  /** Whether telemetry is enabled */
-  telemetry?: boolean
-  /** Updates the telemetry enabled state */
-  onUpdateTelemetry?: (value: boolean) => void
   /** App or modal options forwarded to operation/auth blocks */
   options?: MaybeRefOrGetter<ApiClientOptions>
 }

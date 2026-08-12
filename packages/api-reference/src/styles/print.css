@@ -49,9 +49,7 @@
   .t-doc__sidebar,
   .t-doc__header,
   .references-footer,
-  .section-flare,
-  .agent-scalar,
-  .agent-scalar-overlay {
+  .section-flare {
     display: none !important;
   }
 

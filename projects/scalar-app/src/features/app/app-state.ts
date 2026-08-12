@@ -24,7 +24,7 @@ import type { XScalarEnvironment } from '@scalar/workspace-store/schemas/extensi
 import type { Tab } from '@scalar/workspace-store/schemas/extensions/workspace/x-scalar-tabs'
 import type { TraversedEntry } from '@scalar/workspace-store/schemas/navigation'
 import { isOpenApiDocument } from '@scalar/workspace-store/schemas/type-guards'
-import { type ComputedRef, type Ref, type ShallowRef, computed, ref, shallowRef, watch } from 'vue'
+import { type ComputedRef, type Ref, type ShallowRef, computed, ref, shallowRef } from 'vue'
 import type { RouteLocationNormalizedGeneric, RouteLocationRaw, Router } from 'vue-router'
 
 import type { ApiClientAppOptions } from '@/features/app/helpers/create-api-client-app'
@@ -221,7 +221,6 @@ export type AppState = {
    * `x-scalar-active-proxy` (`null` means skip the proxy).
    */
   defaultProxyUrl: ComputedRef<string | null>
-  telemetry: Ref<boolean>
 }
 
 // ---------------------------------------------------------------------------
@@ -244,13 +243,11 @@ export const DEFAULT_TEAM_WORKSPACE_NAME = 'Team workspace'
 export const createAppState = async ({
   router,
   fileLoader,
-  telemetryDefault,
   options,
   layout,
 }: {
   router: Router
   fileLoader?: LoaderPlugin
-  telemetryDefault?: boolean
   /** Runtime behaviour overrides */
   options?: ApiClientAppOptions
   /** Client layout — drives default proxy selection for document fetching */
@@ -318,11 +315,6 @@ export const createAppState = async ({
    */
   const isTeamWorkspace = computed(() => Boolean(activeWorkspace.value && activeWorkspace.value.teamUid !== 'local'))
   const store = shallowRef<WorkspaceStore | null>(null)
-
-  // Load persisted telemetry preference, falling back to the provided default
-  const persistedTelemetry = workspaceStorage.getTelemetry()
-  const telemetry = ref(persistedTelemetry !== null ? persistedTelemetry : Boolean(telemetryDefault))
-  watch(telemetry, (value) => workspaceStorage.setTelemetry(value))
 
   const activeDocument = computed(() => {
     return store.value?.workspace.documents[documentSlug.value ?? ''] || null
@@ -1458,7 +1450,6 @@ export const createAppState = async ({
     document: activeDocument,
     isDarkMode,
     defaultProxyUrl,
-    telemetry,
     options,
   }
 }

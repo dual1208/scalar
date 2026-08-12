@@ -5,7 +5,7 @@ import { createApiClientModal } from '@/v2/features/modal/helpers/create-api-cli
 
 const workspaceStore = createWorkspaceStore({
   meta: {
-    'x-scalar-active-proxy': 'https://proxy.scalar.com',
+    'x-scalar-active-proxy': 'https://proxy.example.com',
   },
 })
 await workspaceStore.addDocument({

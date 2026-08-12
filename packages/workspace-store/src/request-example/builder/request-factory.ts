@@ -126,7 +126,7 @@ export type RequestFactory = {
    * authentication.
    * This value is unsubstituted and may reflect environment-driven data.
    *
-   * @example "https://proxy.scalar.com"
+   * @example "https://proxy.example.com"
    */
   proxyUrl?: string
 

@@ -216,12 +216,12 @@ export type ClientPlugin = {
    * on: ({ event, payload }) => {
    *   if (event === 'log:user-login') {
    *     // payload is narrowed to { uid: string; email?: string; teamUid: string }
-   *     posthog.identify(payload.uid, { email: payload.email })
+   *     auditLog.record('user-login', payload.uid)
    *   }
    *
    *   if (event === 'operation:create:operation') {
    *     // payload is narrowed to the operation-create payload
-   *     analytics.track('operation_created', payload)
+   *     auditLog.record('operation-created', payload)
    *   }
    * }
    */

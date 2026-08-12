@@ -3,7 +3,7 @@ import { type ZodType, z } from 'zod'
 import type { AvailableClient, ClientId, TargetId } from '../snippetz'
 import { apiReferencePluginSchema } from './api-reference-plugin'
 import type { AuthenticationConfiguration } from './authentication-configuration'
-import { NEW_PROXY_URL, OLD_PROXY_URL, baseConfigurationSchema } from './base-configuration'
+import { baseConfigurationSchema } from './base-configuration'
 import { type SourceConfiguration, sourceConfigurationSchema } from './source-configuration'
 import type { ApiReferenceLocalization } from './types'
 import { DEFAULT_MODELS_SECTION_LABEL } from './types'
@@ -254,20 +254,6 @@ export const apiReferenceConfigurationSchema = baseConfigurationSchema.extend({
     })
     .optional(),
   /**
-   * MCP (Model Context Protocol) configuration
-   * Optional. When provided, enables MCP integration with the given name and url.
-   */
-  mcp: z
-    .object({
-      /** Display name for the MCP server */
-      name: z.string().optional(),
-      /** URL of the MCP server */
-      url: z.string().optional(),
-      /** When true, disables the MCP integration */
-      disabled: z.boolean().optional(),
-    })
-    .optional(),
-  /**
    * Customize the heading portion of the hash
    * @param heading - The heading object
    * @returns A string ID used to generate the URL hash
@@ -389,11 +375,6 @@ export const apiReferenceConfigurationSchema = baseConfigurationSchema.extend({
     })
     .optional(),
   /**
-   * Whether to include default fonts
-   * @default true
-   */
-  withDefaultFonts: z.boolean().optional().default(true).catch(true),
-  /**
    * Whether to expand the first tag in the sidebar when no specific URL target is present
    * @default true
    */
@@ -478,7 +459,7 @@ export const apiReferenceConfigurationSchema = baseConfigurationSchema.extend({
  */
 export type ApiReferenceConfigurationRaw = Omit<
   z.infer<typeof apiReferenceConfigurationSchema>, // Remove deprecated attributes
-  'proxy' | 'spec' | 'authentication' | 'showToolbar'
+  'proxy' | 'spec' | 'authentication'
 > & {
   authentication?: AuthenticationConfiguration
 }
@@ -619,26 +600,6 @@ export const apiReferenceConfigurationWithSourceSchema: ZodType<
     delete configuration.fetch
   }
 
-  if (configuration.proxyUrl === OLD_PROXY_URL) {
-    console.warn(`[DEPRECATED] Warning: configuration.proxyUrl points to our old proxy (${OLD_PROXY_URL}).`)
-    console.warn(`[DEPRECATED] We are overwriting the value and use the new proxy URL (${NEW_PROXY_URL}) instead.`)
-    console.warn(
-      `[DEPRECATED] Action Required: You should manually update your configuration to use the new URL (${NEW_PROXY_URL}). Read more: https://github.com/scalar/scalar`,
-    )
-
-    configuration.proxyUrl = NEW_PROXY_URL
-  }
-
-  // Migrate showToolbar to showDeveloperTools
-  if (configuration.showToolbar && configuration.showToolbar !== 'localhost') {
-    console.warn(`[DEPRECATED] You're using the deprecated 'showToolbar' attribute. Use 'showDeveloperTools' instead.`)
-
-    configuration.showDeveloperTools = configuration.showToolbar
-
-    // @ts-expect-error - We're deleting the deprecated attribute
-    delete configuration.showToolbar
-  }
-
   return configuration
 })
 
@@ -648,7 +609,7 @@ export const apiReferenceConfigurationWithSourceSchema: ZodType<
 export type ApiReferenceConfigurationWithSource = Omit<
   z.infer<typeof apiReferenceConfigurationWithSourceSchema>,
   // Remove deprecated attributes
-  'proxy' | 'spec' | 'authentication' | 'showToolbar'
+  'proxy' | 'spec' | 'authentication'
 > & {
   authentication?: AuthenticationConfiguration
 }

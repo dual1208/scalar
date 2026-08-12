@@ -13,21 +13,6 @@
       "scripts": [
         {
           "path": "documentation/assets/landing.js"
-        },
-        {
-          "path": "documentation/assets/fathom.js"
-        },
-        {
-          "path": "documentation/assets/posthog.js"
-        },
-        {
-          "path": "documentation/assets/apollo.js"
-        },
-        {
-          "path": "documentation/assets/vector.js"
-        },
-        {
-          "url": "https://cdn-cookieyes.com/client_data/3515bc1505967122c1cef7c0f2247082/script.js"
         }
       ],
       "styles": [

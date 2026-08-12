@@ -32,10 +32,6 @@ body {
 @source "./";
 @source "../entrypoints/";
 
-body > img[src*="fathom"] {
-  display: none;
-}
-
 .t-app__top-nav {
   border-bottom: 1px solid var(--scalar-border-color);
 }

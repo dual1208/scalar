@@ -159,7 +159,7 @@ export function getConfigurationFromDataAttributes(doc: Document): ApiReferenceC
   }
 
   const getProxyUrl = () => {
-    // <script id="api-reference" data-proxy-url="https://proxy.scalar.com">…</script>
+    // <script id="api-reference" data-proxy-url="https://proxy.example.com">…</script>
     const specScriptTag = getSpecScriptTag(doc)
     if (specScriptTag) {
       const proxyUrl = specScriptTag.getAttribute('data-proxy-url')

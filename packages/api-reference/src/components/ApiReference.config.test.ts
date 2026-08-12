@@ -155,7 +155,6 @@ describe('ApiReference Configuration Tests', { timeout: 15_000 }, () => {
 
     const apiRef = wrapper.find('.scalar-api-reference')
     const searchButton = wrapper.findComponent({ name: 'SearchButton' })
-    const clientButton = wrapper.findComponent({ name: 'OpenApiClientButton' })
     const testRequestButton = wrapper.findComponent({ name: 'TestRequestButton' })
     const modelTag = wrapper.findComponent({ name: 'ModelTag' })
     const operation = wrapper.findComponent({ name: 'Operation' })
@@ -168,9 +167,6 @@ describe('ApiReference Configuration Tests', { timeout: 15_000 }, () => {
 
     // hideSearch: undefined -> false
     expect(searchButton.exists()).toBe(true)
-
-    // hideClientButton: undefined -> false
-    expect(clientButton.exists()).toBe(false)
 
     // defaultOpenAllTags: undefined -> false
     expect(wrapper.findComponent({ name: 'Content' }).text().includes('Get others')).toBe(false)
@@ -245,7 +241,6 @@ describe('ApiReference Configuration Tests', { timeout: 15_000 }, () => {
           hideSearch: true,
           hideModels: true,
           hideDarkModeToggle: true,
-          hideClientButton: true,
           hideTestRequestButton: true,
           darkMode: true,
           customCss,
@@ -262,7 +257,6 @@ describe('ApiReference Configuration Tests', { timeout: 15_000 }, () => {
     const searchButton = wrapper.findComponent({ name: 'SearchButton' })
     const modelTag = wrapper.findComponent({ name: 'ModelTag' })
     const toggleButton = wrapper.findComponent({ name: 'ScalarColorModeToggleButton' })
-    const clientButton = wrapper.findComponent({ name: 'OpenApiClientButton' })
     const testRequestButton = wrapper.findComponent({ name: 'TestRequestButton' })
 
     // layout: classic
@@ -279,9 +273,6 @@ describe('ApiReference Configuration Tests', { timeout: 15_000 }, () => {
 
     // hideDarkModeToggle: true
     expect(toggleButton.exists()).toBe(false)
-
-    // hideClientButton: true
-    expect(clientButton.exists()).toBe(false)
 
     // hideTestRequestButton: true
     expect(testRequestButton.exists()).toBe(false)
@@ -337,7 +328,6 @@ describe('ApiReference Configuration Tests', { timeout: 15_000 }, () => {
         configuration: {
           content: createBasicDocument(),
           authentication,
-          hideClientButton: true,
           hideTestRequestButton: true,
         },
       },

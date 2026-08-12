@@ -1,31 +1,14 @@
-<script lang="ts">
-/* global PACKAGE_VERSION */
-// Injected by Vite at build time (see vite.config.ts and vite.standalone.config.ts).
-// Read via process.env so the constant is replaced inline without pulling package.json
-// into the TypeScript program — that would expand rootDir and emit declarations under dist/src/.
-const version = PACKAGE_VERSION
-
-if (version && typeof window !== 'undefined') {
-  console.info(`@scalar/api-reference@${version}`)
-}
-</script>
-
 <script setup lang="ts">
 import { provideUseId } from '@headlessui/vue'
-import { OpenApiClientButton } from '@scalar/api-client/blocks/operation-block'
 import type { ApiClientModal } from '@scalar/api-client/modal'
 import {
   ScalarColorModeToggleButton,
   ScalarColorModeToggleIcon,
 } from '@scalar/components/color-mode-toggle'
 import { addScalarClassesToHeadless } from '@scalar/components/helpers'
-import {
-  ScalarSidebarFooter,
-  ScalarSidebarSection,
-} from '@scalar/components/sidebar'
+import { ScalarSidebarSection } from '@scalar/components/sidebar'
 import { toJsonCompatible } from '@scalar/helpers/object/to-json-compatible'
 import { slugify } from '@scalar/helpers/string/slugify'
-import { isLocalUrl } from '@scalar/helpers/url/is-local-url'
 import { apiReferenceConfigurationSchema } from '@scalar/schemas/api-reference'
 import {
   createSidebarState,
@@ -58,7 +41,6 @@ import {
   isAsyncApiDocument,
   isOpenApiDocument,
 } from '@scalar/workspace-store/schemas/type-guards'
-import { useScrollLock } from '@vueuse/core'
 import diff from 'microdiff'
 import {
   computed,
@@ -77,15 +59,9 @@ import {
   AsyncApiSidebarFilters,
   filterAsyncApiNavigation,
 } from '@/blocks/scalar-asyncapi-sidebar-filters-block'
-import {
-  AgentScalarButton,
-  AgentScalarDrawer,
-  OpenMCPButton,
-} from '@/components/AgentScalar'
 import ClassicHeader from '@/components/ClassicHeader.vue'
 import Content from '@/components/Content/Content.vue'
 import MobileHeader from '@/components/MobileHeader.vue'
-import { DeveloperTools } from '@/features/developer-tools'
 import {
   provideLocalization,
   resolveLocalization,
@@ -122,7 +98,6 @@ import {
   type NormalizedConfiguration,
 } from '@/helpers/normalize-configurations'
 import { safeDeepClone } from '@/helpers/safe-deep-clone'
-import { AGENT_CONTEXT_SYMBOL, useAgent } from '@/hooks/use-agent'
 import { useIntersection } from '@/hooks/use-intersection'
 import { createPluginManager, PLUGIN_MANAGER_SYMBOL } from '@/plugins'
 import { persistencePlugin } from '@/plugins/persistence-plugin'
@@ -147,13 +122,6 @@ defineSlots<{
 const { copyToClipboard } = useClipboard()
 
 /**
- * Used to inject the environment into built packages
- *
- * Primary use case is the open-in-client button
- */
-const isDevelopment = import.meta.env.DEV
-
-/**
  * Whether scrollbars take up screen real estate.
  *
  * This defaults to `false` so the first client render matches the server (where
@@ -165,7 +133,7 @@ onMounted(() => {
   obtrusiveScrollbars.value = hasObtrusiveScrollbars()
 })
 
-const eventBus = createWorkspaceEventBus({ debug: isDevelopment })
+const eventBus = createWorkspaceEventBus({ debug: false })
 const isSidebarOpen = ref(false)
 
 /**
@@ -279,21 +247,15 @@ watch(activeSlug, () => {
   selectedServer.value = ''
 })
 
-/** Configuration overrides to apply to the selected document (from the localhost toolbar) */
-const configurationOverrides = ref<
-  Partial<Omit<ApiReferenceConfiguration, 'slug' | 'title' | ''>>
->({})
-
 const withLocalizedConfigurationDefaults = (
   config: ApiReferenceConfiguration,
   activeConfig: Partial<ApiReferenceConfiguration> | undefined,
 ): ApiReferenceConfiguration => {
   const localization = resolveLocalization(config.localization)
   const configuredModelsSectionLabel =
-    configurationOverrides.value.modelsSectionLabel ??
-    (activeConfig?.modelsSectionLabel !== DEFAULT_MODELS_SECTION_LABEL
+    activeConfig?.modelsSectionLabel !== DEFAULT_MODELS_SECTION_LABEL
       ? activeConfig?.modelsSectionLabel
-      : undefined)
+      : undefined
 
   return {
     ...config,
@@ -312,8 +274,6 @@ const mergedConfig = computed<ApiReferenceConfiguration>(() => {
     ...coerce(apiReferenceConfigurationSchema, {}),
     // The active configuration based on the slug
     ...activeConfig,
-    // Any overrides from the localhost toolbar
-    ...configurationOverrides.value,
   }
 
   return withLocalizedConfigurationDefaults(merged, activeConfig)
@@ -343,11 +303,7 @@ const documentLang = computed(() =>
 /** Convenience break out var to determine which routing mode we are using */
 const basePath = computed(() => mergedConfig.value.pathRouting?.basePath)
 
-const themeStyle = computed(() =>
-  getThemeStyles(mergedConfig.value.theme, {
-    fonts: mergedConfig.value.withDefaultFonts,
-  }),
-)
+const themeStyle = computed(() => getThemeStyles(mergedConfig.value.theme))
 
 /**
  * Custom CSS plus the theme styles, injected into a single `<style>` tag.
@@ -448,7 +404,7 @@ function syncSlugAndUrlWithDocument(
  * Initializes the new client workspace store.
  */
 const workspaceStore = createWorkspaceStore({
-  verbose: isDevelopment,
+  verbose: false,
 })
 
 /**
@@ -456,7 +412,7 @@ const workspaceStore = createWorkspaceStore({
  * This is because we want the client store to be a playground where users can test out their requests without affecting the references store
  */
 const clientStore = createWorkspaceStore({
-  verbose: isDevelopment,
+  verbose: false,
   plugins: [
     persistencePlugin({
       persistAuth: () => mergedConfig.value.persistAuth ?? false,
@@ -909,10 +865,7 @@ const ensureDocumentLoaded = (slug: string): Promise<void> => {
   }
 
   const config = withLocalizedConfigurationDefaults(
-    {
-      ...normalized.config,
-      ...configurationOverrides.value,
-    },
+    normalized.config,
     normalized.config,
   )
 
@@ -1047,10 +1000,7 @@ const changeSelectedDocument = async (
   }
 
   const config = withLocalizedConfigurationDefaults(
-    {
-      ...normalized.config,
-      ...configurationOverrides.value,
-    },
+    normalized.config,
     normalized.config,
   )
 
@@ -1143,10 +1093,7 @@ watch(
       previous: NormalizedConfiguration | undefined,
     ) => {
       const config = withLocalizedConfigurationDefaults(
-        {
-          ...updated.config,
-          ...configurationOverrides.value,
-        },
+        updated.config,
         updated.config,
       )
 
@@ -1245,37 +1192,6 @@ onBeforeMount(async () => {
   // Warm up the remaining documents in the background so switching between them is instant
   preloadDocumentsWhenIdle()
 })
-
-const documentUrl = computed(() => {
-  return configList.value[activeSlug.value]?.source?.url
-})
-
-// --------------------------------------------------------------------------- */
-// Agent Scalar
-
-/**
- * Determines if Agent Scalar should be enabled based on the configuration and the current URL
- *
- * - If the agent is disabled in the configuration, it should not be enabled
- * - If the current URL is a local URL, it should be enabled
- * - If the agent key is set, it should be enabled
- */
-const agent = useAgent({
-  agentEnabled: computed(() => {
-    const currentConfiguration = configList.value[activeSlug.value]
-
-    if (currentConfiguration?.agent?.disabled) {
-      return false
-    }
-
-    if (typeof window !== 'undefined' && isLocalUrl(window.location.href)) {
-      return true
-    }
-
-    return Boolean(configList.value[activeSlug.value]?.agent?.key)
-  }),
-})
-provide(AGENT_CONTEXT_SYMBOL, agent)
 
 // --------------------------------------------------------------------------- */
 // Api Client Modal
@@ -1403,10 +1319,6 @@ const handleSelectSidebarEntry = (id: string, caller?: 'sidebar') => {
       mergedConfig.value.onSidebarClick?.(url.toString())
     }
   }
-
-  if (agent.showAgent.value) {
-    agent.closeAgent()
-  }
 }
 
 /** Handle a navigation item selection event */
@@ -1528,28 +1440,6 @@ const colorMode = computed(() => {
 
   return mode
 })
-
-const bodyScrollLocked = useScrollLock(
-  typeof document !== 'undefined' ? document.body : null,
-)
-
-watch(agent.showAgent, () => (bodyScrollLocked.value = agent.showAgent.value))
-
-const showMCPButton = computed(() => {
-  if (mergedConfig.value.mcp?.disabled) {
-    return false
-  }
-
-  if (typeof window !== 'undefined' && isLocalUrl(window.location.href)) {
-    return true
-  }
-
-  if (mergedConfig.value.mcp) {
-    return true
-  }
-
-  return false
-})
 </script>
 
 <template>
@@ -1577,13 +1467,6 @@ const showMCPButton = computed(() => {
       ]"
       :dir="apiReferenceLocalization.direction.value"
       :lang="documentLang">
-      <!-- Agent Scalar -->
-      <AgentScalarDrawer
-        v-if="agent.agentEnabled.value"
-        :agentScalarConfiguration="configList[activeSlug]?.agent"
-        :externalUrls="mergedConfig.externalUrls"
-        :workspaceStore />
-
       <!-- Mobile Header and Sidebar when in modern layout -->
 
       <MobileHeader
@@ -1642,8 +1525,6 @@ const showMCPButton = computed(() => {
                   :hideModels="mergedConfig.hideModels"
                   :modelsSectionLabel="mergedConfig.modelsSectionLabel"
                   :searchHotKey="mergedConfig.searchHotKey" />
-
-                <AgentScalarButton v-if="agent.agentEnabled.value" />
               </div>
 
               <!-- Sidebar Start -->
@@ -1667,46 +1548,16 @@ const showMCPButton = computed(() => {
               <slot
                 name="sidebar-end"
                 v-bind="slotProps">
-                <!-- We default the sidebar footer to the standard scalar elements -->
-                <ScalarSidebarFooter class="darklight-reference">
-                  <OpenApiClientButton
-                    v-if="!mergedConfig.hideClientButton && !showMCPButton"
-                    buttonSource="sidebar"
-                    :integration="mergedConfig._integration"
-                    :isDevelopment="isDevelopment"
-                    :url="documentUrl" />
-                  <OpenMCPButton
-                    v-if="showMCPButton"
-                    :config="mergedConfig.mcp"
-                    :externalUrls="mergedConfig.externalUrls"
-                    :isDevelopment="isDevelopment"
-                    :url="documentUrl"
-                    :workspace="workspaceStore" />
-                  <template #description>
-                    <a
-                      class="no-underline hover:underline"
-                      href="https://www.scalar.com"
-                      rel="noopener noreferrer"
-                      target="_blank">
-                      {{
-                        apiReferenceLocalization.translate(
-                          'footer.poweredByScalar',
-                        )
-                      }}
-                    </a>
-                  </template>
-                  <!-- Override the dark mode toggle slot to hide it -->
-                  <template #toggle>
-                    <ScalarColorModeToggleButton
-                      v-if="
-                        !mergedConfig.hideDarkModeToggle &&
-                        !mergedConfig.forceDarkModeState
-                      "
-                      :modelValue="colorMode === 'dark'"
-                      @update:modelValue="() => toggleColorMode()" />
-                    <span v-else />
-                  </template>
-                </ScalarSidebarFooter>
+                <!-- Keep the reference footer focused on display controls. -->
+                <div class="darklight-reference flex justify-end px-3 pb-3">
+                  <ScalarColorModeToggleButton
+                    v-if="
+                      !mergedConfig.hideDarkModeToggle &&
+                      !mergedConfig.forceDarkModeState
+                    "
+                    :modelValue="colorMode === 'dark'"
+                    @update:modelValue="() => toggleColorMode()" />
+                </div>
               </slot>
             </template>
           </ScalarSidebar>
@@ -1720,8 +1571,7 @@ const showMCPButton = computed(() => {
             name: workspaceStore.workspace.activeDocument?.info?.title ?? '',
           })
         "
-        class="references-rendered"
-        :inert="agent.showAgent.value">
+        class="references-rendered">
         <Content
           :authStore="clientStore.auth"
           :clientDocument="clientStore.workspace.activeDocument"
@@ -1746,14 +1596,6 @@ const showMCPButton = computed(() => {
           <template #start>
             <!-- Placeholder intersection observer that emits an empty string to clear the hash when scrolled to the top -->
             <div ref="documentStartRef" />
-
-            <DeveloperTools
-              v-if="workspaceStore.workspace.activeDocument"
-              v-model:overrides="configurationOverrides"
-              class="references-developer-tools"
-              :configuration="mergedConfig"
-              :externalUrls="mergedConfig.externalUrls"
-              :workspace="workspaceStore" />
 
             <ClassicHeader v-if="mergedConfig.layout === 'classic'">
               <div class="w-64 empty:hidden">
@@ -1941,11 +1783,6 @@ const showMCPButton = computed(() => {
  * complement of `lg:` (`width >= 1000px`), keeping the two in sync.
  */
 @media (width < 1000px) {
-  /* Keep toolbar hidden on mobile without forcing desktop display mode. */
-  .references-developer-tools {
-    display: none;
-  }
-
   /* Stack view on mobile */
   .references-layout {
     /* Adjust the sidebar height to the viewport height minus the header height */

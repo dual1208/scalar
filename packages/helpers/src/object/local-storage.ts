@@ -48,7 +48,7 @@ export const CLIENT_LS_KEYS = {
 
 /** SSR safe alias for localStorage */
 export const safeLocalStorage = () =>
-  typeof window === 'undefined'
+  typeof window === 'undefined' || typeof localStorage === 'undefined'
     ? {
         getItem: () => null,
         setItem: () => null,

@@ -138,4 +138,4 @@ const css = getThemeStyles('alternate', { layer: 'scalar-theme', variables: true
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`)
 ```
 
-Or import the stylesheets directly: `@scalar/themes/style.css` (reset + base + default), `@scalar/themes/tailwind.css` (Tailwind integration), `@scalar/themes/fonts.css` (fonts only). A `ThemeId` is the type-safe union of all slugs; `presets[id].theme` is the raw CSS for one theme.
+Or import the stylesheets directly: `@scalar/themes/style.css` (reset + base + default) or `@scalar/themes/tailwind.css` (Tailwind integration). A `ThemeId` is the type-safe union of all slugs; `presets[id].theme` is the raw CSS for one theme.

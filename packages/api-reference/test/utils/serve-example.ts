@@ -17,11 +17,10 @@ const DEFAULT_PORT = process.env.PORT || 0
 const DEFAULT_CONFIGURATION: Partial<HtmlRenderingConfiguration> = {
   cdn: '/scalar.js',
   url: 'https://registry.scalar.com/@scalar/apis/galaxy?format=json',
-  proxyUrl: 'https://proxy.scalar.com',
+  proxyUrl: 'https://proxy.example.com',
   // Title drives the document slug used in URLs (`scalar-galaxy`) so tests can
   // construct deterministic deep links without each one having to set this.
   title: 'Scalar Galaxy',
-  showDeveloperTools: 'never', // Hide the toolbar by default for snapshots
 }
 
 /**
